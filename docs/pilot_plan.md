@@ -45,7 +45,13 @@
 
 ## 3. 工具链
 
-- 正文获取：交易所公告页（按站点条款），或 gated HF 包；`scripts/fetch_text.py` 做哈希校验与落盘；
+- 抽样：`python scripts/sample_candidates.py` 直接读本机 `D:\ann_data` 的 `sse/`、`szse/` 日分区
+  （默认 2025-01-01–2026-06-30，200 篇，种子 42），按标题规则分层，输出 `data/pilot/candidates.tsv`
+  和 `sampling_report.md`；
+- 正文获取：`python scripts/fetch_pdf_text.py`。**不要直接抓交易所 PDF 链接**——上交所会返回
+  JS 反爬挑战页（HTTP 200、`text/html`、约 3.8 KB），深交所直接 403。脚本改为查东方财富公告
+  API（同一批公开披露的镜像），按标题相似度 ≥ 0.85 匹配，再从 `pdf.dfcfw.com` 下载，
+  用 pypdfium2 抽文本；失败的条目写入 `data/pilot/failures.tsv`；
 - 标注：Label Studio（本地 docker）或 Argilla；预标注结果以 JSONL 导入；
 - 预标注：LLM + 标题规则，输出严格遵循 `schema/event_schema.json`，只作初稿；
 - 校验：`python scripts/validate.py --data <file>`；

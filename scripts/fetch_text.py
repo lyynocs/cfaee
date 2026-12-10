@@ -57,8 +57,8 @@ def main() -> int:
             if not line or line.startswith("#"):
                 continue
             parts = line.split("\t")
-            if len(parts) != 2:
-                print(f"manifest:{lineno}: expected 2 tab-separated columns, got {len(parts)}")
+            if len(parts) < 2:
+                print(f"manifest:{lineno}: expected at least 2 tab-separated columns, got {len(parts)}")
                 return 2
             entries.append((parts[0].strip(), parts[1].strip()))
 

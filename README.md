@@ -64,6 +64,21 @@ python scripts/evaluate.py --gold data/dev.sample.jsonl --pred data/dev.pred.exa
 python scripts/baseline.py --data data/dev.sample.jsonl
 ```
 
+### Pilot sampling (maintainer workflow)
+
+The pilot reads the local exchange archive (`sse/` + `szse/` daily parquet files) and
+fetches the matching full text through Eastmoney's mirror of the same public disclosure
+(the exchange PDF links themselves are behind a JavaScript challenge / 403).
+
+```bash
+set ANN_DATA_ROOT=D:\ann_data
+python scripts/sample_candidates.py --start 20250101 --end 20260630 --total 200 --out data/pilot
+python scripts/fetch_pdf_text.py --candidates data/pilot/candidates.tsv --out data/pilot
+```
+
+`candidates.tsv` and the sampling report are committed; `data/pilot/texts/` and
+`data/pilot/pdf/` are gitignored (full text stays out of the public repository).
+
 The sample files are **synthetic** (fictional companies) and exist only to demonstrate the
 format and the tooling. They are not part of the benchmark.
 
@@ -96,13 +111,16 @@ cfaee/
 │   ├── dev.sample.jsonl     # synthetic demo records
 │   ├── test.sample.jsonl
 │   ├── dev.pred.example.jsonl
-│   └── text_manifest.example.tsv
+│   ├── text_manifest.example.tsv
+│   └── pilot/               # candidates.tsv + sampling report (no text)
 ├── scripts/
 │   ├── common.py
 │   ├── validate.py
 │   ├── evaluate.py
 │   ├── baseline.py
-│   └── fetch_text.py
+│   ├── fetch_text.py
+│   ├── sample_candidates.py    # stratified sampling from the local archive
+│   └── fetch_pdf_text.py       # Eastmoney resolver + PDF text extraction
 ├── docs/
 │   ├── task_definition.md
 │   ├── gap_analysis.md

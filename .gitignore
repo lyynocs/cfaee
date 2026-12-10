@@ -10,6 +10,8 @@ venv/
 # Data that must never be committed
 data/texts/
 data/texts/**
+data/pilot/texts/
+data/pilot/pdf/
 data/*.parquet
 data/private/
 *.zip

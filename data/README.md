@@ -30,3 +30,15 @@ data/
 ```
 
 版本目录随 release 冻结，不原地修改；修订走新版本 + `CHANGELOG.md`。
+
+## data/pilot/（pilot 阶段）
+
+| 文件 | 说明 |
+|---|---|
+| `candidates.tsv` | 从本机公告库分层抽样的 200 条候选（元数据 + PDF 链接，无正文） |
+| `sampling_report.md` | 抽样统计：各类配额、交易所、月份分布 |
+| `manifest.tsv` | 正文路径 + SHA-256（正文本身 gitignore） |
+| `failures.tsv` | 正文获取失败的条目及原因 |
+| `texts/`、`pdf/` | **不提交**，见 `.gitignore` |
+
+pilot 的正文只用于标注，不进入公开仓库；发布时按 gated 流程处理。

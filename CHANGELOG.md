@@ -18,6 +18,13 @@ semantic versioning for the dataset (schema + data + tooling together).
   - `scripts/fetch_text.py` — manifest-based, hash-verified local text preparation
     (never downloads).
 - Synthetic sample data (`data/*.sample.jsonl`) to demonstrate the format only.
+- Pilot tooling:
+  - `scripts/sample_candidates.py` — stratified sampling from the local exchange archive
+    (`D:\ann_data` style daily parquet partitions), 200 candidates with train/dev split;
+  - `scripts/fetch_pdf_text.py` — Eastmoney-based PDF resolver and text fetcher, with a
+    subprocess-isolated extractor (`scripts/pdf_extract.py`) so malformed PDFs cannot
+    crash the batch;
+  - pilot candidate list, sampling report and status (`data/pilot/`, no full text).
 - Documents: task definition, gap analysis, pilot plan, distribution plan.
 - GitHub Actions workflow validating the samples on every push and pull request.
 
