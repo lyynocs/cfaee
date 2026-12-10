@@ -1,0 +1,31 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 CFAEE Contributors
+
+The annotation data, metadata, schema, documentation and data splits in this repository
+are licensed under the Creative Commons Attribution 4.0 International License.
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format
+  - Adapt: remix, transform, and build upon the material for any purpose, including commercially
+
+Under the following terms:
+  - Attribution: you must give appropriate credit, provide a link to the license, and
+    indicate if changes were made. You may do so in any reasonable manner, but not in any
+    way that suggests the licensor endorses you or your use.
+  - No additional restrictions: you may not apply legal terms or technological measures
+    that legally restrict others from doing anything the license permits.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+EXCEPTION — announcement full text
+----------------------------------
+The announcement full text is NOT covered by this license. Announcement texts are the
+copyright of the original listed companies and/or exchanges. They are not redistributed
+in this repository. Where full text is made available (e.g. through a gated Hugging Face
+dataset), it is provided for research use only under the terms stated there, and users
+remain responsible for complying with the original source's terms.
+
+Note to maintainers: replace this notice with the official legal code text before the
+first public release if your hosting platform requires it.

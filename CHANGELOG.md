@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+semantic versioning for the dataset (schema + data + tooling together).
+
+## [0.0.1] - 2026-12-10
+
+### Added
+
+- Schema v0.1: `schema/event_schema.json` (JSON Schema) and `schema/event_types.json`
+  (25 event types, argument roles, required arguments, relation types).
+- Annotation guideline v0.1 (`guidelines/annotation_guideline_v0.1.md`).
+- Tooling with no third-party dependencies:
+  - `scripts/validate.py` — structural and semantic checks for JSONL records;
+  - `scripts/evaluate.py` — detection / argument / relation P-R-F1;
+  - `scripts/baseline.py` — deterministic title-rule baseline;
+  - `scripts/fetch_text.py` — manifest-based, hash-verified local text preparation
+    (never downloads).
+- Synthetic sample data (`data/*.sample.jsonl`) to demonstrate the format only.
+- Documents: task definition, gap analysis, pilot plan, distribution plan.
+- GitHub Actions workflow validating the samples on every push and pull request.
+
+### Notes
+
+- No real announcement text is included in this repository.
+- Test data in v0.0.1 is synthetic and must not be used for evaluation claims.
+
+## Planned
+
+- v0.1 (2027-01): 200-announcement pilot, two-annotator agreement report, schema freeze.
+- v0.5 (2027-Q2): 1,000 dev/test announcements, first public baseline numbers.
+- v1.0 (2027-Q4): 3,000–5,000 announcements, leaderboard, gated text on Hugging Face,
+  Zenodo DOI, rolling test set.

@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/cfaee/schema/event_schema-0.1.json",
+  "title": "CFAEE announcement annotation record",
+  "description": "One annotated Chinese listed-company announcement. Schema version 0.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "source", "text", "events", "meta"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{4,63}$",
+      "description": "Globally unique record id, e.g. CFAEE-2026-000001."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exchange", "announcement_id", "title", "date", "stock_code", "url"],
+      "properties": {
+        "exchange": {"enum": ["SSE", "SZSE", "BSE", "CNINFO", "OTHER"]},
+        "announcement_id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 2},
+        "date": {"type": "string", "format": "date"},
+        "stock_code": {"type": "string", "pattern": "^[0-9]{6}$"},
+        "company": {"type": "string"},
+        "url": {"type": "string", "format": "uri"}
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "hash"],
+      "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "Whether the full text is included in a gated release. Always false in the public repo."
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "SHA-256 of the UTF-8 full text used for annotation."
+        },
+        "local_path": {"type": "string"},
+        "license_note": {"type": "string"}
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/event"}
+    },
+    "relations": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/relation"}
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["split", "annotator", "version", "annotated_at"],
+      "properties": {
+        "split": {"enum": ["train", "dev", "test"]},
+        "annotator": {"type": "string"},
+        "version": {"type": "string"},
+        "annotated_at": {"type": "string", "format": "date-time"},
+        "notes": {"type": "string"}
+      }
+    }
+  },
+  "definitions": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "type", "trigger", "arguments"],
+      "properties": {
+        "event_id": {"type": "string", "pattern": "^e[0-9]+$"},
+        "type": {
+          "enum": [
+            "performance_forecast",
+            "performance_express",
+            "periodic_report",
+            "major_contract",
+            "investment",
+            "ma",
+            "restructuring",
+            "equity_transfer",
+            "shareholder_change",
+            "buyback",
+            "equity_incentive",
+            "dividend",
+            "refinancing",
+            "guarantee",
+            "litigation",
+            "regulatory",
+            "management_change",
+            "trading_halt",
+            "delisting_risk",
+            "clarification",
+            "correction",
+            "related_party",
+            "fund_use_change",
+            "commitment",
+            "other"
+          ]
+        },
+        "trigger": {"type": "string", "minLength": 1},
+        "arguments": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "subject",
+              "counterparty",
+              "person",
+              "position",
+              "amount",
+              "currency",
+              "ratio",
+              "shares",
+              "price",
+              "report_period",
+              "direction",
+              "reason",
+              "purpose",
+              "instrument",
+              "content",
+              "term"
+            ]
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/definitions/argument"}
+          }
+        }
+      }
+    },
+    "argument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "normalized"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "normalized": {"type": ["string", "number", "null"]},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 0}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "from_event"],
+      "properties": {
+        "type": {
+          "enum": ["corrects", "supplements", "replies_to", "progress_of", "terminates", "supersedes"]
+        },
+        "from_event": {"type": "string", "pattern": "^e[0-9]+$"},
+        "to_event": {"type": "string", "pattern": "^e[0-9]+$"},
+        "target_announcement_id": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [
+        {"required": ["to_event"]},
+        {"required": ["target_announcement_id"]}
+      ]
+    }
+  }
+}

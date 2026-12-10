@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use CFAEE, please cite it using the metadata below."
+title: "CFAEE: Chinese Financial Announcement Event Extraction Dataset"
+abstract: >-
+  An open, versioned dataset and benchmark for event extraction from Chinese
+  listed-company announcements, including normalized arguments and cross-announcement
+  relations such as corrections, supplements, replies and progress updates.
+type: dataset
+authors:
+  - name: "CFAEE Contributors"
+version: 0.1.0
+date-released: "2026-12-10"
+license: CC-BY-4.0
+repository-code: "https://github.com/<YOUR_ORG>/cfaee"
+url: "https://github.com/<YOUR_ORG>/cfaee"
+keywords:
+  - Chinese NLP
+  - financial announcements
+  - event extraction
+  - information extraction
+  - benchmark
+  - dataset

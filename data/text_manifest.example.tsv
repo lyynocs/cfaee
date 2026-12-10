@@ -1,0 +1,9 @@
+# Manifest for scripts/fetch_text.py
+# Format: <announcement_id>\t<path>
+# Paths are resolved relative to the repository root. The script verifies each file's
+# SHA-256 against text.hash in the records before copying it to the output directory.
+# It never downloads anything; you are responsible for obtaining the text lawfully
+# (exchange website, company disclosure, or the gated Hugging Face release).
+#
+# Example (synthetic text shipped with the repo):
+90000001	data/texts.example/90000001.txt

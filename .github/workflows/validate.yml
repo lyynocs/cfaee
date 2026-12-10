@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate sample records
+        run: python scripts/validate.py --data data/dev.sample.jsonl data/test.sample.jsonl
+
+      - name: Run the evaluator on the example prediction
+        run: python scripts/evaluate.py --gold data/dev.sample.jsonl --pred data/dev.pred.example.jsonl
+
+      - name: Run the rule baseline
+        run: python scripts/baseline.py --data data/dev.sample.jsonl data/test.sample.jsonl
+
+      - name: Verify the text manifest
+        run: python scripts/fetch_text.py --manifest data/text_manifest.example.tsv --records data/dev.sample.jsonl --out data/texts

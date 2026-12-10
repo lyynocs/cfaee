@@ -1,0 +1,166 @@
+{
+  "version": "0.1",
+  "argument_roles": {
+    "subject": "事件主体（上市公司或其子公司）",
+    "counterparty": "交易对手、相对方、被担保方、监管机构等",
+    "person": "自然人",
+    "position": "职务",
+    "amount": "金额，统一归一化为人民币元（CNY）",
+    "currency": "币种，ISO 4217（CNY/HKD/USD/EUR）",
+    "ratio": "比例，归一化为 0–1 的小数",
+    "shares": "股数，单位：股",
+    "price": "单价，单位：元/股",
+    "report_period": "报告期，格式 YYYY / YYYYH1 / YYYYQ1…YYYYQ4",
+    "direction": "变动方向，见 direction_values",
+    "reason": "原因、理由",
+    "purpose": "用途",
+    "instrument": "工具/品种（如可转债、定增、配股）",
+    "content": "公告内容摘要（澄清、更正、承诺等）",
+    "term": "期限（如合同期限、担保期限）"
+  },
+  "direction_values": {
+    "performance_forecast": ["预增", "预减", "扭亏", "首亏", "续盈", "续亏", "略增", "略减", "不确定"],
+    "shareholder_change": ["增持", "减持", "不变"]
+  },
+  "relation_types": {
+    "corrects": "更正此前的公告/事件",
+    "supplements": "补充此前的公告/事件",
+    "replies_to": "对此前的问询/监管函作出回复",
+    "progress_of": "对既有事项的进展披露",
+    "terminates": "终止既有事项",
+    "supersedes": "以新公告替代旧公告（非更正性质）"
+  },
+  "event_types": {
+    "performance_forecast": {
+      "zh": "业绩预告",
+      "required_args": ["subject", "report_period", "direction"],
+      "optional_args": ["amount", "ratio", "reason"],
+      "notes": "金额若为区间，normalized 取下限，text 保留原文区间"
+    },
+    "performance_express": {
+      "zh": "业绩快报",
+      "required_args": ["subject", "report_period"],
+      "optional_args": ["amount", "ratio", "reason"]
+    },
+    "periodic_report": {
+      "zh": "定期报告",
+      "required_args": ["subject", "report_period"],
+      "optional_args": [],
+      "notes": "年报/半年报/季报的披露公告，不含业绩数据本身"
+    },
+    "major_contract": {
+      "zh": "重大合同/中标",
+      "required_args": ["subject", "counterparty", "amount"],
+      "optional_args": ["currency", "term", "reason"]
+    },
+    "investment": {
+      "zh": "对外投资",
+      "required_args": ["subject", "amount"],
+      "optional_args": ["counterparty", "ratio", "purpose"]
+    },
+    "ma": {
+      "zh": "收购兼并",
+      "required_args": ["subject", "counterparty", "amount"],
+      "optional_args": ["ratio", "purpose"]
+    },
+    "restructuring": {
+      "zh": "资产重组",
+      "required_args": ["subject", "amount"],
+      "optional_args": ["counterparty", "purpose"]
+    },
+    "equity_transfer": {
+      "zh": "股权转让",
+      "required_args": ["subject", "counterparty", "ratio"],
+      "optional_args": ["amount", "price"]
+    },
+    "shareholder_change": {
+      "zh": "增持/减持",
+      "required_args": ["subject", "direction", "shares"],
+      "optional_args": ["ratio", "price"]
+    },
+    "buyback": {
+      "zh": "股份回购",
+      "required_args": ["subject", "amount"],
+      "optional_args": ["shares", "price", "purpose"]
+    },
+    "equity_incentive": {
+      "zh": "股权激励",
+      "required_args": ["subject", "shares"],
+      "optional_args": ["price", "ratio", "purpose"]
+    },
+    "dividend": {
+      "zh": "分红派息",
+      "required_args": ["subject"],
+      "optional_args": ["amount", "ratio", "report_period"],
+      "notes": "ratio 记录每 10 股派息对应的比例或每股派息/股价；若口径不明确，只标 amount 并在 meta.notes 说明"
+    },
+    "refinancing": {
+      "zh": "再融资",
+      "required_args": ["subject", "amount"],
+      "optional_args": ["instrument", "purpose"]
+    },
+    "guarantee": {
+      "zh": "对外担保",
+      "required_args": ["subject", "counterparty", "amount"],
+      "optional_args": ["term"]
+    },
+    "litigation": {
+      "zh": "诉讼/仲裁",
+      "required_args": ["subject", "counterparty"],
+      "optional_args": ["amount", "reason"]
+    },
+    "regulatory": {
+      "zh": "监管处罚/问询",
+      "required_args": ["subject"],
+      "optional_args": ["counterparty", "reason", "amount"],
+      "notes": "counterparty 填监管机构（交易所、证监局等）"
+    },
+    "management_change": {
+      "zh": "人事变动",
+      "required_args": ["subject", "person", "position"],
+      "optional_args": ["reason"]
+    },
+    "trading_halt": {
+      "zh": "停牌/复牌",
+      "required_args": ["subject"],
+      "optional_args": ["reason"]
+    },
+    "delisting_risk": {
+      "zh": "退市风险警示",
+      "required_args": ["subject", "reason"],
+      "optional_args": []
+    },
+    "clarification": {
+      "zh": "澄清公告",
+      "required_args": ["subject", "content"],
+      "optional_args": ["reason"]
+    },
+    "correction": {
+      "zh": "更正公告",
+      "required_args": ["subject", "content"],
+      "optional_args": ["reason"],
+      "notes": "通常同时带 corrects 关系"
+    },
+    "related_party": {
+      "zh": "关联交易",
+      "required_args": ["subject", "counterparty", "amount"],
+      "optional_args": ["ratio", "purpose"]
+    },
+    "fund_use_change": {
+      "zh": "募集资金用途变更",
+      "required_args": ["subject", "amount"],
+      "optional_args": ["purpose", "reason"]
+    },
+    "commitment": {
+      "zh": "承诺事项",
+      "required_args": ["subject", "content"],
+      "optional_args": ["term"]
+    },
+    "other": {
+      "zh": "其他",
+      "required_args": ["subject"],
+      "optional_args": ["content", "reason"],
+      "notes": "仅在无法归入以上类型时使用，需在 meta.notes 说明"
+    }
+  }
+}
