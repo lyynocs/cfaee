@@ -153,7 +153,7 @@ Once the first DOI is minted, this section will contain the BibTeX entry. Until 
   title        = {CFAEE: Chinese Financial Announcement Event Extraction Dataset},
   author       = {{CFAEE Contributors}},
   year         = {2026},
-  howpublished = {\url{https://github.com/<YOUR_ORG>/cfaee}},
+  howpublished = {\url{https://github.com/lyynocs/cfaee}},
   note         = {Version 0.0.1, schema and pilot release}
 }
 ```
@@ -169,7 +169,7 @@ announcement full text.
 - Annotations, metadata, schema and documentation: **CC BY 4.0** — see [`LICENSE`](LICENSE).
 - Code: **Apache-2.0** — see [`LICENSE-CODE`](LICENSE-CODE).
 - Announcement full text: remains with the original listed company; not covered by either
-  license; gated use only.
+  license; gated use only. See [`NOTICE`](NOTICE) for the exact exception.
 
 ---
 

@@ -1,0 +1,17 @@
+CFAEE — Chinese Financial Announcement Event Extraction
+Copyright (c) 2026 CFAEE Contributors
+
+Licensing
+---------
+- Annotations, metadata, schema, documentation and data splits are licensed under the
+  Creative Commons Attribution 4.0 International license (see LICENSE).
+- Code is licensed under the Apache License, Version 2.0 (see LICENSE-CODE).
+- Announcement full text is NOT covered by either license. Copyright remains with the
+  original listed companies and/or exchanges. Full text is not redistributed in this
+  public repository; where it is made available (for example through a gated dataset),
+  it is provided for research use only under the terms stated there, and users remain
+  responsible for complying with the original source's terms.
+
+Attribution
+-----------
+If you use CFAEE, please cite it as described in CITATION.cff.

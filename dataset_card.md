@@ -76,8 +76,8 @@ each year and the previous slice moves to `dev`.
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("<YOUR_HF_ORG>/cfaee")          # annotations, public
-# text: request access to <YOUR_HF_ORG>/cfaee-text, then join on source.announcement_id
+ds = load_dataset("lyynocs/cfaee")          # annotations, public
+# text: request access to lyynocs/cfaee-text, then join on source.announcement_id
 ```
 
 Evaluation: `python scripts/evaluate.py --gold <gold.jsonl> --pred <pred.jsonl>`
@@ -90,7 +90,7 @@ Evaluation: `python scripts/evaluate.py --gold <gold.jsonl> --pred <pred.jsonl>`
   title        = {CFAEE: Chinese Financial Announcement Event Extraction Dataset},
   author       = {{CFAEE Contributors}},
   year         = {2026},
-  howpublished = {\url{https://github.com/<YOUR_ORG>/cfaee}},
+  howpublished = {\url{https://github.com/lyynocs/cfaee}},
   note         = {Version 0.1.0}
 }
 ```
