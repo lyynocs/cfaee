@@ -34,6 +34,7 @@ import random
 import ssl
 import subprocess
 import sys
+import unicodedata
 import time
 import urllib.error
 import urllib.request
@@ -68,7 +69,9 @@ def http_get(url: str, timeout: int = 40, retries: int = 3) -> bytes:
 
 
 def norm(text: str) -> str:
-    return "".join(str(text).replace("：", ":").split())
+    # NFKC folds full-width parentheses/colons/etc. to ASCII, which matters because the
+    # exchange and Eastmoney disagree on （） vs ().
+    return "".join(unicodedata.normalize("NFKC", str(text)).replace("：", ":").split())
 
 
 def title_score(want: str, candidate: str) -> float:

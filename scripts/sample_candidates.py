@@ -31,7 +31,7 @@ import pandas as pd
 # (category, quota, regex). Order is priority: the first match wins.
 CATEGORIES = [
     ("relation", 20, r"更正|补充公告|回复.*(问询|关注|监管)|进展公告"),
-    ("performance", 30, r"业绩预告|业绩快报|业绩预增|业绩预减|业绩扭亏|年度报告|半年度报告|季度报告"),
+    ("performance", 30, r"业绩预告|业绩快报|业绩预增|业绩预减|业绩扭亏"),
     ("contract", 25, r"重大合同|中标|签订.*合同|框架协议"),
     ("buyback_equity", 30, r"回购|减持|增持|股权激励|限制性股票"),
     ("dividend_finance", 25, r"利润分配|分红|派息|非公开发行|可转债|配股|向特定对象发行|担保"),
