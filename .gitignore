@@ -12,6 +12,7 @@ data/texts/
 data/texts/**
 data/pilot/texts/
 data/pilot/pdf/
+data/pilot/trial/labelstudio_tasks.json
 data/*.parquet
 data/private/
 *.zip

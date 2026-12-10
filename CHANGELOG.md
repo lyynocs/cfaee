@@ -25,6 +25,10 @@ semantic versioning for the dataset (schema + data + tooling together).
     subprocess-isolated extractor (`scripts/pdf_extract.py`) so malformed PDFs cannot
     crash the batch;
   - pilot candidate list, sampling report and status (`data/pilot/`, no full text).
+- Trial package (`scripts/make_trial_package.py`): 30-doc stratified trial with Label
+  Studio tasks, labeling config, and an Excel-ready annotation sheet. The Label Studio
+  task file embeds truncated announcement text and is therefore gitignored; regenerate
+  it locally with the script.
 - Documents: task definition, gap analysis, pilot plan, distribution plan.
 - GitHub Actions workflow validating the samples on every push and pull request.
 

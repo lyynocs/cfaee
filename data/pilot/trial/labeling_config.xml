@@ -1,0 +1,41 @@
+<View>
+  <Header value="CFAEE pilot trial — 公告事件抽取"/>
+  <Text name="title" value="$title"/>
+  <Text name="meta" value="ID: $announcement_id | $exchange | $date | pilot category: $category"/>
+  <Text name="hint" value="标题规则猜测：$predicted_type（仅供参考，以正文为准；可多事件）"/>
+  <Text name="text" value="$text" granularity="word"/>
+
+  <Choices name="doc_type" toName="text" choice="single" required="true">
+    <Choice value="performance_forecast"/>
+    <Choice value="performance_express"/>
+    <Choice value="periodic_report"/>
+    <Choice value="major_contract"/>
+    <Choice value="investment"/>
+    <Choice value="ma"/>
+    <Choice value="restructuring"/>
+    <Choice value="equity_transfer"/>
+    <Choice value="shareholder_change"/>
+    <Choice value="buyback"/>
+    <Choice value="equity_incentive"/>
+    <Choice value="dividend"/>
+    <Choice value="refinancing"/>
+    <Choice value="guarantee"/>
+    <Choice value="litigation"/>
+    <Choice value="regulatory"/>
+    <Choice value="management_change"/>
+    <Choice value="trading_halt"/>
+    <Choice value="delisting_risk"/>
+    <Choice value="clarification"/>
+    <Choice value="correction"/>
+    <Choice value="related_party"/>
+    <Choice value="fund_use_change"/>
+    <Choice value="commitment"/>
+    <Choice value="other"/>
+  </Choices>
+
+  <TextArea name="events_json" toName="text" rows="8"
+    placeholder='[{"event_id":"e1","type":"performance_forecast","trigger":"业绩预告","arguments":{"subject":[{"text":"…","normalized":"600001"}]}}]'/>
+  <TextArea name="relations_json" toName="text" rows="3"
+    placeholder='[{"type":"corrects","from_event":"e1","target_announcement_id":"…"}]'/>
+  <TextArea name="notes" toName="text" rows="2" placeholder="歧义、弃标原因、截断影响"/>
+</View>
