@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "argument_roles": {
     "subject": "事件主体（上市公司或其子公司）",
     "counterparty": "交易对手、相对方、被担保方、监管机构等",
@@ -65,8 +65,9 @@
     },
     "restructuring": {
       "zh": "资产重组",
-      "required_args": ["subject", "amount"],
-      "optional_args": ["counterparty", "purpose"]
+      "required_args": ["subject"],
+      "optional_args": ["amount", "counterparty", "purpose", "reason"],
+      "notes": "筹划阶段常未披露交易对价；amount 可选（v0.2）"
     },
     "equity_transfer": {
       "zh": "股权转让",

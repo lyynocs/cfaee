@@ -22,7 +22,7 @@
 | `major_contract` | 重大合同/中标 | 签订合同、中标、框架协议 | subject, counterparty, amount |
 | `investment` | 对外投资、增资 | 对外投资、增资、设立子公司 | subject, amount |
 | `ma` | 收购兼并 | 收购、股权收购 | subject, counterparty, amount |
-| `restructuring` | 重大资产重组 | 重大资产重组、发行股份购买资产 | subject, amount |
+| `restructuring` | 重大资产重组 | 重大资产重组、发行股份购买资产 | subject |
 | `equity_transfer` | 股权转让 | 股权转让、协议转让 | subject, counterparty, ratio |
 | `shareholder_change` | 增持/减持 | 增持、减持 | subject, direction, shares |
 | `buyback` | 股份回购 | 回购、回购方案 | subject, amount |
@@ -110,3 +110,16 @@
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | 0.1 | 2026-12-10 | 初稿：25 类事件、16 个论元角色、6 种关系、归一化规则 |
+| 0.2 | 2026-12-11 | `restructuring` 的 amount 改为可选（筹划阶段常未披露）；关系目标允许填交易所公告 ID / 公告编号（不要求在本数据集内）；补充 doc_type 的导出映射说明 |
+
+## 8. v0.2 变更说明（2026-12-11）
+
+1. **`restructuring` 不再强制 amount**：重大资产重组在筹划阶段经常只披露方案、不披露对价。
+   没有金额时省略 `amount`，在 `notes` 写“对价未披露”。
+2. **关系目标允许外部 ID**：`target_announcement_id` 可以填本数据集的 `交易所-公告ID`，
+   也可以填交易所公告 ID 或公告编号（如 `2025-003`），此时不要求被指向公告在本数据集内；
+   如果连编号都没有，才留空。
+3. **`doc_type` 是 UI 字段**：Label Studio 用 alias/html 显示中文时，导出值可能是中文
+   （如“增持/减持”），入库前按 `schema/event_types.json` 的 `zh → 英文 ID` 映射；
+   `events_json` 里的 `type` 始终写英文 ID。
+

@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning for the dataset (schema + data + tooling together).
 
+## [Unreleased] — schema 0.2
+
+### Changed
+
+- `restructuring` no longer requires `amount`: planning-stage restructuring
+  announcements often do not disclose consideration.
+- `target_announcement_id` may now be an exchange announcement id or an announcement
+  number (e.g. `2025-003`), not only a CFAEE record id.
+- `doc_type` is documented as a UI-only field: when the labeling config uses Chinese
+  aliases, exports may contain the Chinese label and must be mapped back to the English
+  event type before validation.
+
+### Added
+
+- `schema_version` now accepts both `0.1` and `0.2`; existing annotations remain valid.
+
 ## [0.0.1] - 2026-12-10
 
 ### Added

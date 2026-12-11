@@ -65,8 +65,8 @@ def validate_record(rec: dict, filename: str, types: dict, seen_ids: set, errors
     else:
         seen_ids.add(rid)
 
-    if rec.get("schema_version") != "0.1":
-        err(f"schema_version must be '0.1', got {rec.get('schema_version')!r}")
+    if rec.get("schema_version") not in ("0.1", "0.2"):
+        err(f"schema_version must be '0.1' or '0.2', got {rec.get('schema_version')!r}")
 
     source = rec.get("source")
     if not isinstance(source, dict):

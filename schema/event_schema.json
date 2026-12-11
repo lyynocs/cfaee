@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "id", "source", "text", "events", "meta"],
   "properties": {
-    "schema_version": {"const": "0.1"},
+    "schema_version": {"enum": ["0.1", "0.2"]},
     "id": {
       "type": "string",
       "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{4,63}$",

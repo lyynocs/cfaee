@@ -103,6 +103,10 @@ Contamination rules:
    covered by the human agreement report instead.
 3. **Relations** — `(announcement_id, relation_type, from_event_type, to_event_type_or_external_target)`.
 
+`target_announcement_id` may reference a record in this dataset, or an external exchange
+announcement id / announcement number (e.g. `2025-003`); only relations with no identifiable
+target at all should be left out.
+
 A partial-match metric for argument spans is planned for v1.0. Until then, report the set-based
 numbers and say that span F1 is not measured.
 
