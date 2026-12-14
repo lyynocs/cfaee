@@ -1,0 +1,22 @@
+{
+  "tasks": 12,
+  "annotated": 12,
+  "events_total": 12,
+  "relations_total": 11,
+  "relation_types": {
+    "progress_of": 6,
+    "corrects": 2,
+    "supplements": 2,
+    "replies_to": 1
+  },
+  "docs_with_relation": 11,
+  "time_min": {
+    "count": 12,
+    "mean": 3.84,
+    "median": 3.68,
+    "min": 2.1,
+    "max": 7.75,
+    "sum": 46.1
+  },
+  "issues": 0
+}
