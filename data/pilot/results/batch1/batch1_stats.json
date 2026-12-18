@@ -1,0 +1,30 @@
+{
+  "annotated": 58,
+  "events": 68,
+  "relations": 13,
+  "doc_types": {
+    "management_change": 4,
+    "other": 1,
+    "performance_forecast": 8,
+    "regulatory": 3,
+    "restructuring": 4,
+    "ma": 4,
+    "refinancing": 2,
+    "guarantee": 4,
+    "major_contract": 6,
+    "buyback": 10,
+    "shareholder_change": 4,
+    "equity_incentive": 2,
+    "related_party": 1,
+    "performance_express": 1,
+    "litigation": 2,
+    "equity_transfer": 1,
+    "investment": 1
+  },
+  "time_min": {
+    "median": 2.88,
+    "mean": 3.6,
+    "max": 11.16
+  },
+  "issues": 0
+}

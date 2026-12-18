@@ -1,0 +1,41 @@
+<View>
+  <Header value="CFAEE 试标（第二批）— 公告事件抽取"/>
+  <Text name="title" value="$title"/>
+  <Text name="meta" value="ID: $announcement_id | $exchange | $date | 类别: $category"/>
+  <Text name="hint" value="标题规则猜测：$predicted_type（仅供参考，以正文为准；可多事件）"/>
+  <Text name="text" value="$text" granularity="word"/>
+
+  <Choices name="doc_type" toName="text" choice="single" required="true">
+    <Choice value="performance_forecast" alias="业绩预告" html="业绩预告"/>
+    <Choice value="performance_express" alias="业绩快报" html="业绩快报"/>
+    <Choice value="periodic_report" alias="定期报告" html="定期报告"/>
+    <Choice value="major_contract" alias="重大合同/中标" html="重大合同/中标"/>
+    <Choice value="investment" alias="对外投资" html="对外投资"/>
+    <Choice value="ma" alias="收购兼并" html="收购兼并"/>
+    <Choice value="restructuring" alias="资产重组" html="资产重组"/>
+    <Choice value="equity_transfer" alias="股权转让" html="股权转让"/>
+    <Choice value="shareholder_change" alias="增持/减持" html="增持/减持"/>
+    <Choice value="buyback" alias="股份回购" html="股份回购"/>
+    <Choice value="equity_incentive" alias="股权激励" html="股权激励"/>
+    <Choice value="dividend" alias="分红派息" html="分红派息"/>
+    <Choice value="refinancing" alias="再融资" html="再融资"/>
+    <Choice value="guarantee" alias="对外担保" html="对外担保"/>
+    <Choice value="litigation" alias="诉讼/仲裁" html="诉讼/仲裁"/>
+    <Choice value="regulatory" alias="监管处罚/问询" html="监管处罚/问询"/>
+    <Choice value="management_change" alias="人事变动" html="人事变动"/>
+    <Choice value="trading_halt" alias="停牌/复牌" html="停牌/复牌"/>
+    <Choice value="delisting_risk" alias="退市风险警示" html="退市风险警示"/>
+    <Choice value="clarification" alias="澄清公告" html="澄清公告"/>
+    <Choice value="correction" alias="更正公告" html="更正公告"/>
+    <Choice value="related_party" alias="关联交易" html="关联交易"/>
+    <Choice value="fund_use_change" alias="募集资金用途变更" html="募集资金用途变更"/>
+    <Choice value="commitment" alias="承诺事项" html="承诺事项"/>
+    <Choice value="other" alias="其他" html="其他"/>
+  </Choices>
+
+  <TextArea name="events_json" toName="text" rows="8"
+    placeholder='[{"event_id":"e1","type":"buyback","trigger":"回购","arguments":{"subject":[{"text":"…","normalized":"600001"}]}}]'/>
+  <TextArea name="relations_json" toName="text" rows="3"
+    placeholder='[{"type":"progress_of","from_event":"e1","target_announcement_id":"…"}]'/>
+  <TextArea name="notes" toName="text" rows="2" placeholder="歧义、弃标原因、截断影响、耗时"/>
+</View>
