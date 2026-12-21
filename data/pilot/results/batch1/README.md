@@ -2,7 +2,7 @@
 
 - 标注来源：Label Studio project 7（CFAEE 试标 第二批 168 篇）；
 - 已标注 168 条，全部通过 `scripts/validate.py`（schema 0.2）；
-- 事件 208 个、关系 31 条（全部 progress_of）；
+- 事件 208 个、关系 31 条（progress_of 30、corrects 1）；
 - 耗时中位 2.46 分钟/篇，平均 3.04，最长 19.94；
 - 覆盖 21 类事件。
 
@@ -40,7 +40,7 @@
 通过 API 修掉的结构问题 9 条：
 
 - 北方导航：subject normalized 引号修复 → `"600435"`；
-- 海南矿业：`amount` 后补逗号（`relations_json` 的 `corrects` 类型存疑，未改）；
+- 海南矿业：`amount` 后补逗号；作者随后把关系 `corrects` → `progress_of`（目标 `SSE-2025-092`）；
 - 安居宝、捷强装备：direction `预亏` → `续亏`；
 - 三维通信：direction `预亏` → `首亏`；
 - 富特科技：`subject` 后补逗号；

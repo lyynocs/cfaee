@@ -1,6 +1,6 @@
 # CFAEE — Chinese Financial Announcement Event Extraction
 
-**Status: v0.0.1 — schema + pilot plan. The annotated data release (v0.1) is in progress.**
+**Status: pilot annotation complete — 210 records, schema v0.2. The formal v0.1 release is in progress.**
 
 CFAEE is an open, versioned Chinese dataset for extracting events from listed-company
 announcements (公告): performance forecasts, major contracts, buybacks, share reductions,
@@ -187,5 +187,6 @@ CFAEE 是一个面向**中文上市公司公告**的开放事件抽取数据集�
    Hugging Face 门控（gated）提供，用户须同意仅用于研究、不再分发；用 `text.hash`
    保证正文版本可核验。
 
-当前版本是 v0.0.1 骨架：schema、标注规范、校验/评测/基线脚本、200 篇 pilot 计划。
+当前状态：试标标注完成（210 条 = 30 主试标 + 12 关系试标 + 168 第二批，schema v0.2）；
+正式 v0.1 发布（双标一致性报告、schema 冻结、Hugging Face / Zenodo）进行中。
 欢迎通过 issue 提数据错误和 schema 建议。**请勿在 PR 中提交公告全文。**

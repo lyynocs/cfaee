@@ -29,8 +29,9 @@ regulatory inquiries, …), 16 argument roles with normalized values (amounts in
 ratios as decimals, reporting periods), and 6 cross-announcement relation types
 (corrects / supplements / replies_to / progress_of / terminates / supersedes).
 
-Status: **skeleton release** (schema + synthetic samples). The annotated pilot is
-planned for 2027-01; the first real release (v0.5) is planned for 2027-Q2.
+Status: **pilot annotation complete** — 210 annotated records (30 trial + 12 relation
+follow-up records + 168 batch-1), schema v0.2. The formal v0.1 release (agreement
+study, schema freeze, Hugging Face / Zenodo) is in progress.
 
 ## Access
 
